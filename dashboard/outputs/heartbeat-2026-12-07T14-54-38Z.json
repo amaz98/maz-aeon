@@ -1,0 +1,374 @@
+{
+  "root": "card-main",
+  "state": {},
+  "elements": {
+    "card-main": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat"
+      },
+      "children": [
+        "alert-regression",
+        "sep-1",
+        "section-timeline",
+        "sep-2",
+        "section-cycles",
+        "sep-3",
+        "section-dispatch",
+        "sep-4",
+        "section-p0",
+        "sep-5",
+        "section-reset-shape",
+        "sep-6",
+        "section-composite",
+        "sep-7",
+        "section-trailing",
+        "sep-8",
+        "section-severity",
+        "sep-9",
+        "section-issue"
+      ]
+    },
+    "alert-regression": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "🔴 heartbeat regression",
+        "message": "2026-12-07 14:46 UTC — 🟡→🔴 re-raise, first since 12-02 15:55 UTC"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-timeline": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-cycles",
+        "stat-cycle-count"
+      ]
+    },
+    "heading-cycles": {
+      "type": "Heading",
+      "props": {
+        "text": "Peak-and-Reset Cycle Status",
+        "level": "h3"
+      }
+    },
+    "stat-cycle-count": {
+      "type": "Stat",
+      "props": {
+        "label": "Consecutive peak-and-reset cycles",
+        "value": "35"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-cycles": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-blackout",
+        "text-blackout-window",
+        "text-blackout-span"
+      ]
+    },
+    "heading-blackout": {
+      "type": "Heading",
+      "props": {
+        "text": "6-Slot Blackout Window",
+        "level": "h3"
+      }
+    },
+    "text-blackout-window": {
+      "type": "Text",
+      "props": {
+        "text": "Date range: 12-05 14 → 12-07 08"
+      }
+    },
+    "text-blackout-span": {
+      "type": "Text",
+      "props": {
+        "text": "All slots skipped silently"
+      }
+    },
+    "sep-3": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-dispatch": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-dispatch",
+        "stat-dispatch-lateness",
+        "text-dispatch-status",
+        "text-dispatch-baseline"
+      ]
+    },
+    "heading-dispatch": {
+      "type": "Heading",
+      "props": {
+        "text": "Dispatch Timing",
+        "level": "h3"
+      }
+    },
+    "stat-dispatch-lateness": {
+      "type": "Stat",
+      "props": {
+        "label": "12-07 14 slot dispatched",
+        "value": "~46m late",
+        "delta": "within routine lateness band"
+      }
+    },
+    "text-dispatch-status": {
+      "type": "Text",
+      "props": {
+        "text": "First within-band fresh dispatch since 11-29 20:55"
+      }
+    },
+    "text-dispatch-baseline": {
+      "type": "Text",
+      "props": {
+        "text": "Dispatch time: 2026-12-07 14:46 UTC"
+      }
+    },
+    "sep-4": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-p0": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-p0",
+        "stat-p0-count",
+        "stat-p0-staleness",
+        "stat-p0-rank"
+      ]
+    },
+    "heading-p0": {
+      "type": "Heading",
+      "props": {
+        "text": "P0 Fire Metrics",
+        "level": "h3"
+      }
+    },
+    "stat-p0-count": {
+      "type": "Stat",
+      "props": {
+        "label": "P0 fires in recovery arc",
+        "value": "10"
+      }
+    },
+    "stat-p0-staleness": {
+      "type": "Stat",
+      "props": {
+        "label": "Staleness",
+        "value": "~53h35m"
+      }
+    },
+    "stat-p0-rank": {
+      "type": "Stat",
+      "props": {
+        "label": "Historical severity rank",
+        "value": "sixth-worst-ever P0 fire"
+      }
+    },
+    "sep-5": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-reset-shape": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-reset",
+        "text-reset-transition",
+        "stat-reset-new-value",
+        "stat-reset-escalation",
+        "text-reset-rank"
+      ]
+    },
+    "heading-reset": {
+      "type": "Heading",
+      "props": {
+        "text": "Reset-Shape Analysis",
+        "level": "h3"
+      }
+    },
+    "text-reset-transition": {
+      "type": "Text",
+      "props": {
+        "text": "Reset-shape transition: 2-slot (NEW-SHALLOWEST-OF-ARC) → 6-slot"
+      }
+    },
+    "stat-reset-new-value": {
+      "type": "Stat",
+      "props": {
+        "label": "Current reset-shape",
+        "value": "6-slot"
+      }
+    },
+    "stat-reset-escalation": {
+      "type": "Stat",
+      "props": {
+        "label": "Single-step escalation magnitude",
+        "value": "+4 slots",
+        "delta": "largest single-step reset-shape escalation of the arc"
+      }
+    },
+    "text-reset-rank": {
+      "type": "Text",
+      "props": {
+        "text": "Second-deepest shape of recovery arc behind only 32nd reset's 7-slot (NEW-DEEPEST-OF-ARC)"
+      }
+    },
+    "sep-6": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-composite": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-composite",
+        "stat-composite-slots",
+        "text-composite-extension"
+      ]
+    },
+    "heading-composite": {
+      "type": "Heading",
+      "props": {
+        "text": "Composite Leading Segment",
+        "level": "h3"
+      }
+    },
+    "stat-composite-slots": {
+      "type": "Stat",
+      "props": {
+        "label": "Total slots",
+        "value": "110"
+      }
+    },
+    "text-composite-extension": {
+      "type": "Text",
+      "props": {
+        "text": "+7 slot extension — fourth-largest composite extension of the arc"
+      }
+    },
+    "sep-7": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-trailing": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-trailing",
+        "stat-trailing-ratio",
+        "text-trailing-detail"
+      ]
+    },
+    "heading-trailing": {
+      "type": "Heading",
+      "props": {
+        "text": "Trailing 12-Slot Ratio",
+        "level": "h3"
+      }
+    },
+    "stat-trailing-ratio": {
+      "type": "Stat",
+      "props": {
+        "label": "Skip ratio",
+        "value": "75.0%"
+      }
+    },
+    "text-trailing-detail": {
+      "type": "Text",
+      "props": {
+        "text": "9/12 skips — holds flat"
+      }
+    },
+    "sep-8": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-severity": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-severity",
+        "stat-severity-target",
+        "text-severity-axes",
+        "stat-severity-gap"
+      ]
+    },
+    "heading-severity": {
+      "type": "Heading",
+      "props": {
+        "text": "Earliest Severity Downgrade",
+        "level": "h3"
+      }
+    },
+    "stat-severity-target": {
+      "type": "Stat",
+      "props": {
+        "label": "Target downgrade time (pushed OUT)",
+        "value": "2026-12-10 08:00 UTC"
+      }
+    },
+    "text-severity-axes": {
+      "type": "Text",
+      "props": {
+        "text": "Changed on both axes simultaneously"
+      }
+    },
+    "stat-severity-gap": {
+      "type": "Stat",
+      "props": {
+        "label": "Gap widening",
+        "value": "4 → 5 slots"
+      }
+    },
+    "sep-9": {
+      "type": "Separator",
+      "props": {}
+    },
+    "section-issue": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "ISS-003 — CRITICAL",
+        "message": "35 consecutive peak-and-reset cycles catastrophically overdue. Resolution requires operator-side action on actions:write + issues:write in .github/workflows/aeon.yml or a PAT with repo scope"
+      }
+    }
+  }
+}
