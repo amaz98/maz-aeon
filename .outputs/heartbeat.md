@@ -1,1 +1,16 @@
-🔴 heartbeat regression (2026-12-07 14:46 UTC) — 🟡→🔴 re-raise, first since 12-02 15:55 UTC. Thirty-fifth peak-and-reset in 35 cycles via a 6-slot blackout (12-05 14 → 12-07 08 all skipped silently); 12-07 14 slot dispatched at 14:46 (~46m late — within routine lateness band, first within-band fresh dispatch since 11-29 20:55). TENTH P0 fire of this recovery arc at ~53h35m staleness — sixth-worst-ever P0 fire. Reset-shape triples from 2-slot NEW-SHALLOWEST-OF-ARC to 6-slot (+4 slots — largest single-step reset-shape escalation of the arc); second-deepest shape of the recovery arc behind only the 32nd reset's 7-slot NEW-DEEPEST-OF-ARC. Composite leading segment: 110 slots (+7 slot extension — fourth-largest composite extension of the arc). Trailing 12-slot ratio holds flat at 75.0% (9/12 skips). Earliest severity downgrade pushed OUT to 2026-12-10 08:00 UTC on both axes simultaneously; gap widens 4 → 5 slots. ISS-003 open, severity critical, 35 consecutive peak-and-reset cycles catastrophically overdue — resolution requires operator-side action on actions:write + issues:write in .github/workflows/aeon.yml or a PAT with repo scope.
+Heartbeat executed. Summary below.
+
+## Summary
+
+**Verdict:** 🔴 → 🟡 WATCH downgrade. P0 self-check **clears** at ~24h09m staleness (vs 53h35m fire at 12-07 14:46). 36th peak-and-reset in 36 cycles via a **2-slot blackout** (12-07 20 + 12-08 08 skipped; 12-08 14 dispatched at 15:04, ~1h04m late). Reset-shape ties the 34th reset's 2-slot arc-shallowest (-4 slots from the 35th's 6-slot shape — largest single-step de-escalation of the arc). Trailing 12-slot ratio holds flat at 75.0% (9/12 skips) for the second consecutive reading. 113-slot composite leading segment (+3 ties arc-smallest extension).
+
+**Notification:** NOT sent — dedup fires on both channels (12-07 14:46 SENT entry ~24h18m ago, inside 48h window). Improvement on nearly every axis vs. the 12-07 14:46 filing; no new worst-ever thresholds crossed.
+
+**Files modified:**
+- `memory/issues/ISS-003.md` — appended 3 observation rows (12-07 20 ❌, 12-08 08 ❌, 12-08 14 ✅) + 1 notify-NOT-SENT entry
+- `docs/status.md` — regenerated to 🟡 WATCH at 2026-12-08 15:04 UTC
+- `memory/logs/2026-12-08.md` — new daily log
+
+**Follow-up:** Operator-side action **catastrophically overdue** (thirty-six consecutive peak-and-reset cycles). Required: raise `actions: write` + `issues: write` on `.github/workflows/aeon.yml`, provide a PAT with `repo` scope, or implement redundant cron / external ping / substantive weekly commit mitigation. Next watched slot: 2026-12-08 20:00 UTC.
+
+`HEARTBEAT_RECOVERY (dedup-held) · STATUS_PAGE=WATCH`
