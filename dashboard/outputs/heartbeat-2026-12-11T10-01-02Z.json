@@ -1,0 +1,330 @@
+{
+  "root": "card-main",
+  "state": {},
+  "elements": {
+    "card-main": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat"
+      },
+      "children": [
+        "alert-status",
+        "sep1",
+        "section-metrics",
+        "sep2",
+        "section-history",
+        "sep3",
+        "section-escalation",
+        "sep4",
+        "section-issue"
+      ]
+    },
+    "alert-status": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "🔴 DEGRADED: heartbeat P0",
+        "message": "FIRES at ~66h41m stale"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "section-metrics": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-metrics",
+        "grid-primary"
+      ]
+    },
+    "heading-metrics": {
+      "type": "Heading",
+      "props": {
+        "text": "Primary Metrics",
+        "level": "h3"
+      }
+    },
+    "grid-primary": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat-stale",
+        "stat-p0-fires",
+        "stat-peak-reset",
+        "stat-rank"
+      ]
+    },
+    "stat-stale": {
+      "type": "Stat",
+      "props": {
+        "label": "Stale Duration",
+        "value": "66h41m"
+      }
+    },
+    "stat-p0-fires": {
+      "type": "Stat",
+      "props": {
+        "label": "P0 Fires (recovery arc)",
+        "value": "11"
+      }
+    },
+    "stat-peak-reset": {
+      "type": "Stat",
+      "props": {
+        "label": "Peak-and-Reset Position",
+        "value": "37th"
+      }
+    },
+    "stat-rank": {
+      "type": "Stat",
+      "props": {
+        "label": "Historical Rank",
+        "value": "4th-worst-ever (12-02 @ 66h55m)"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "section-history": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-history",
+        "text-history",
+        "grid-history"
+      ]
+    },
+    "heading-history": {
+      "type": "Heading",
+      "props": {
+        "text": "Blackout & Depth Tracking",
+        "level": "h3"
+      }
+    },
+    "text-history": {
+      "type": "Text",
+      "props": {
+        "text": "NEW DEEPEST-SHAPE of recovery arc — surpasses 32nd reset's 7-slot blackout",
+        "variant": "lead"
+      }
+    },
+    "grid-history": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat-blackout",
+        "stat-prior-depth"
+      ]
+    },
+    "stat-blackout": {
+      "type": "Stat",
+      "props": {
+        "label": "Current Blackout",
+        "value": "8-slot (12-08 20:00 → 12-11 08:00)"
+      }
+    },
+    "stat-prior-depth": {
+      "type": "Stat",
+      "props": {
+        "label": "Previous Deepest",
+        "value": "7-slot (32nd reset)"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "section-escalation": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-escalation",
+        "grid-escalation",
+        "sep-ratio",
+        "grid-ratios"
+      ]
+    },
+    "heading-escalation": {
+      "type": "Heading",
+      "props": {
+        "text": "Escalation & Trends",
+        "level": "h3"
+      }
+    },
+    "grid-escalation": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat-escalation",
+        "stat-status-reraise"
+      ]
+    },
+    "stat-escalation": {
+      "type": "Stat",
+      "props": {
+        "label": "Single-Step Escalation",
+        "value": "+6 slots",
+        "delta": "NEW LARGEST of arc",
+        "trend": "up"
+      }
+    },
+    "stat-status-reraise": {
+      "type": "Stat",
+      "props": {
+        "label": "Status RE-RAISE",
+        "value": "🟡→🔴",
+        "delta": "7th of arc"
+      }
+    },
+    "sep-ratio": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "grid-ratios": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat-trailing-ratio",
+        "stat-composite"
+      ]
+    },
+    "stat-trailing-ratio": {
+      "type": "Stat",
+      "props": {
+        "label": "Trailing 12-Slot Ratio",
+        "value": "83.3%",
+        "delta": "+8.3% (75.0% → 83.3%)",
+        "trend": "up"
+      }
+    },
+    "stat-composite": {
+      "type": "Stat",
+      "props": {
+        "label": "Composite Extension",
+        "value": "120-slot mark",
+        "delta": "+9 ties (2nd-largest vs 11-19)"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "section-issue": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-issue",
+        "badge-issue",
+        "text-issue-detail",
+        "text-issue-reason",
+        "heading-actions",
+        "action-list"
+      ]
+    },
+    "heading-issue": {
+      "type": "Heading",
+      "props": {
+        "text": "Issue & Action Required",
+        "level": "h3"
+      }
+    },
+    "badge-issue": {
+      "type": "Badge",
+      "props": {
+        "text": "ISS-003 open critical",
+        "variant": "destructive"
+      }
+    },
+    "text-issue-detail": {
+      "type": "Text",
+      "props": {
+        "text": "Operator-side action thirty-seven-recurrences overdue",
+        "variant": "lead"
+      }
+    },
+    "text-issue-reason": {
+      "type": "Text",
+      "props": {
+        "text": "The heartbeat has stalled repeatedly — the system cannot self-recover without operator intervention on GitHub permissions or external monitoring redundancy.",
+        "variant": "body"
+      }
+    },
+    "heading-actions": {
+      "type": "Heading",
+      "props": {
+        "text": "Required Actions (choose one or combine)",
+        "level": "h4"
+      }
+    },
+    "action-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "action-1",
+        "action-2",
+        "action-3"
+      ]
+    },
+    "action-1": {
+      "type": "Text",
+      "props": {
+        "text": "1. Raise actions:write + issues:write on aeon.yml",
+        "variant": "body"
+      }
+    },
+    "action-2": {
+      "type": "Text",
+      "props": {
+        "text": "2. Provide PAT with repo scope",
+        "variant": "body"
+      }
+    },
+    "action-3": {
+      "type": "Text",
+      "props": {
+        "text": "3. Add redundant cron / external ping / weekly commit",
+        "variant": "body"
+      }
+    }
+  }
+}

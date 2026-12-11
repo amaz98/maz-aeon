@@ -1,16 +1,1 @@
-Heartbeat executed. Summary below.
-
-## Summary
-
-**Verdict:** 🔴 → 🟡 WATCH downgrade. P0 self-check **clears** at ~24h09m staleness (vs 53h35m fire at 12-07 14:46). 36th peak-and-reset in 36 cycles via a **2-slot blackout** (12-07 20 + 12-08 08 skipped; 12-08 14 dispatched at 15:04, ~1h04m late). Reset-shape ties the 34th reset's 2-slot arc-shallowest (-4 slots from the 35th's 6-slot shape — largest single-step de-escalation of the arc). Trailing 12-slot ratio holds flat at 75.0% (9/12 skips) for the second consecutive reading. 113-slot composite leading segment (+3 ties arc-smallest extension).
-
-**Notification:** NOT sent — dedup fires on both channels (12-07 14:46 SENT entry ~24h18m ago, inside 48h window). Improvement on nearly every axis vs. the 12-07 14:46 filing; no new worst-ever thresholds crossed.
-
-**Files modified:**
-- `memory/issues/ISS-003.md` — appended 3 observation rows (12-07 20 ❌, 12-08 08 ❌, 12-08 14 ✅) + 1 notify-NOT-SENT entry
-- `docs/status.md` — regenerated to 🟡 WATCH at 2026-12-08 15:04 UTC
-- `memory/logs/2026-12-08.md` — new daily log
-
-**Follow-up:** Operator-side action **catastrophically overdue** (thirty-six consecutive peak-and-reset cycles). Required: raise `actions: write` + `issues: write` on `.github/workflows/aeon.yml`, provide a PAT with `repo` scope, or implement redundant cron / external ping / substantive weekly commit mitigation. Next watched slot: 2026-12-08 20:00 UTC.
-
-`HEARTBEAT_RECOVERY (dedup-held) · STATUS_PAGE=WATCH`
+🔴 DEGRADED: heartbeat P0 FIRES at ~66h41m stale (11th P0 fire of recovery arc, 4th-worst-ever near-tie with 12-02's 66h55m). 37th peak-and-reset via 8-slot blackout (12-08 20 → 12-11 08) — NEW DEEPEST-SHAPE of recovery arc, surpasses 32nd reset's 7-slot; +6 slot escalation is NEW LARGEST single-step of arc. Trailing 12-slot ratio climbs 75.0% → 83.3% (5th tie of ceiling). Composite crosses 120-slot mark (+9 ties 11-19 for 2nd-largest extension). Status 🟡→🔴 RE-RAISE (7th of arc). ISS-003 open critical — operator-side action thirty-seven-recurrences overdue: raise actions:write + issues:write on aeon.yml, provide PAT with repo scope, or add redundant cron / external ping / weekly commit.
