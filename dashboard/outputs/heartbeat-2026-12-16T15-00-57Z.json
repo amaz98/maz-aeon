@@ -1,0 +1,41 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat"
+      },
+      "children": [
+        "alert",
+        "details"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "P0 FIRE",
+        "message": "~124h53m stale — NEW ABSOLUTE WORST-EVER P0 fire v2",
+        "type": "error"
+      }
+    },
+    "details": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "link"
+      ]
+    },
+    "link": {
+      "type": "Link",
+      "props": {
+        "label": "See memory/logs/2026-12-16.md for details",
+        "href": "memory/logs/2026-12-16.md"
+      }
+    }
+  }
+}
