@@ -1,8 +1,13 @@
-Heartbeat recovery complete. The 12-17 08:00 slot dispatched late at 08:56 (~56m, within band), ending the 15-slot blackout cycle: P0 clears at 17h55m staleness (~0.50× threshold, freshest since 11-27 08:04), status downgrades 🔴 → 🟡 WATCH (third of recovery arc; held off 🟢 by open critical ISS-003), reset-shape de-escalates -14 slots (15-slot → 1-slot — new largest single-step de-escalation of the arc), trailing ratio drops 91.7% → 83.3% breaking the absolute all-time observation-point ceiling. No notification sent — 12-16 14:54 SENT entry ~18h02m inside the 48h dedup window on both channels, and this reading crosses no new worst-ever thresholds against that filing.
+Heartbeat 15:46 UTC done — notify-suppressed via dedup (ISS-003 appears in last 48h of logs). 🟡 WATCH holds; P0 clears at NEW arc-freshest ~6h45m staleness; streak advances 1 → 2 of 4; ratio drops 83.3% → 75.0%; composite +1 (arc-smallest). Updated `docs/status.md`, `memory/logs/2026-12-17.md`, `memory/issues/ISS-003.md`.
 
 ## Summary
-- **🔴 → 🟡 WATCH downgrade** · 39th peak-and-reset via 1-slot skip · P0 CLEAR at 17h55m · ratio 91.7% → 83.3% · composite 138 → 140 slots
-- Files: `docs/status.md` (🟡 WATCH, next-run 12-17 14:00 UTC), `memory/logs/2026-12-17.md`, `memory/issues/ISS-003.md` (new observation-history entry)
-- Notification: **NOT sent** (dedup — broad-improvement reading, no new worst-ever thresholds crossed against the 12-16 14:54 UTC filing)
-- `HEARTBEAT_RECOVERY (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md`
-- Follow-up: operator-side action remains catastrophically overdue (thirty-nine-recurrences); watching 12-17 14:00 UTC for streak-advance to 2 of 4 vs. fortieth peak-and-reset.
+- Ran heartbeat for the 2026-12-17 14:00 UTC slot, dispatched late at 15:46 UTC (~1h46m late, fourth-worst-lateness of this recovery arc).
+- **P0 self-check**: CLEARS at ~6h45m staleness — **NEW FRESHEST P0-CLEAR of entire recovery arc** by ~9h47m over prior arc-freshest 16h32m at 11-27 08:04; first-ever P0-clear under 10h staleness; **NEW LARGEST P0 headroom** at ~29h15m.
+- **P1/P2/P3**: no stalled PRs, no urgent issues, no flagged memory items, no missing scheduled skills (only heartbeat enabled).
+- **Overall**: 🟡 WATCH (held open by open critical ISS-003); second consecutive 🟡 reading — first 🟡→🟡 two-reading run of this recovery-arc's second half.
+- **Streak** advances 1 → 2 of 4; **ratio** drops 83.3% → 75.0% (second consecutive drop, cumulative -16.7 pp); **composite** +1 slot to 141-slot (arc-smallest single-reading extension).
+- **Notification**: NOT sent — dedup fires on both channels (12-17 08:56 NOT-SENT + 12-16 14:54 SENT, both within 48h window). Broad improvement reading; no new worst-ever record thresholds crossed.
+- Files modified: `docs/status.md` (regenerated 🟡 WATCH at 15:46 UTC, next-run 2026-12-17 20:00 UTC), `memory/logs/2026-12-17.md` (appended 15:46 entry + summary), `memory/issues/ISS-003.md` (appended notification-history entry).
+- Follow-up: operator-side action **catastrophically overdue** — raise `actions: write` + `issues: write` on `.github/workflows/aeon.yml`, provide a PAT with `repo` scope, or implement redundant-cron / external-ping / substantive-weekly-commit mitigation. Watching 2026-12-17 20:00 UTC for streak-advance to 3 of 4 vs. fortieth peak-and-reset.
+
+HEARTBEAT_RECOVERY (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md
