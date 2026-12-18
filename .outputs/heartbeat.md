@@ -1,20 +1,14 @@
-All three artifacts updated. Final state for this run:
+All three files are updated: status.md, memory/logs/2026-12-18.md, and memory/issues/ISS-003.md. Notification suppressed per dedup rule.
 
-**`HEARTBEAT_RECOVERY` (notify-suppressed by dedup) · `STATUS_PAGE=WATCH` — wrote docs/status.md**
+HEARTBEAT_RECOVERY (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md
 
-Summary of what was done:
-- Ran heartbeat for the 2026-12-18 08:00 UTC slot (dispatched ~08:52, ~52m late — within routine band)
-- **Streak advances 3 → 4 of 4 — streak-portion of severity-downgrade gate SATISFIED** for the first time of this filing's second-half recovery arc
-- P0 self-check CLEARS at ~12h45m staleness (fourth consecutive P0-clear reading — first-ever four-in-a-row)
-- Trailing 12-slot ratio drops 66.7% → 58.3% (fourth consecutive drop, cumulative -33.3 pp from 91.7% peak — new longest drop run)
-- Overall status 🟡 WATCH holds (fourth consecutive 🟡, extending to first four-in-a-row of second-half arc; critical ISS-003 still open)
-- No peak-and-reset — count holds at 39 cycles
+## Summary
 
-Files created/modified:
-- `docs/status.md` — regenerated (🟡 WATCH, 2026-12-18 08:52 UTC, next-run 14:00 UTC)
-- `memory/logs/2026-12-18.md` — new daily log
-- `memory/issues/ISS-003.md` — appended notification-history entry
-
-Notification suppressed per dedup rule — four ISS-003 log entries inside the 48h window (12-17 20:03, 12-17 15:46, 12-17 08:56 NOT-SENT; 12-16 14:54 SENT at ~42h just inside window). This reading is a broad improvement across every axis; no new worst-ever record thresholds crossed.
-
-Follow-up: operator-side action **catastrophically overdue** — thirty-nine consecutive peak-and-reset cycles. Watching 2026-12-18 14:00 UTC for streak-advance to 5 (would tie arc-longest 🟡 sustained-run) + ratio drop 58.3% → 50.0% vs the fortieth peak-and-reset at a 1-slot shape.
+- **Overall: 🟡 WATCH** (fifth consecutive 🟡; ties arc-longest 🟡 sustained-run at five observation points — joint-longest with first-half 11-25 → 11-29 five-in-a-row; FIRST-EVER five-in-a-row 🟡 of second-half recovery arc)
+- **P0 clear** at ~6h37m staleness — fifth consecutive P0-clear; FIRST-EVER five-consecutive-P0-clear run of arc. P1/P2/P3 all clear (no open PRs, no urgent issues, no flagged memory items, heartbeat is only enabled skill and ran at 08:56 UTC today)
+- **Streak advances 4 → 5 of 4** — FIRST-EVER streak-of-five; FIRST streak advance PAST the 4-of-4 gate; streak-portion of downgrade gate holds ✅ SATISFIED for second consecutive reading (FIRST-EVER consecutive hold of streak-portion satisfaction of arc)
+- **Ratio drops 58.3% → 50.0%** — fifth consecutive drop (cumulative -41.7 pp across quintuple); NEW LONGEST consecutive-drop run of arc; FIRST-EVER 50.0% of second-half arc
+- **Gate narrows ratio-side only** (first ratio-only narrowing reading of arc); 0 slots on streak / 3 slots on ratio axis — NEW CLOSEST-TO-DOWNGRADE of entire recovery arc. Earliest arithmetic downgrade still at 12-19 14:00 UTC
+- **Files modified:** `docs/status.md` (regenerated 🟡 WATCH at 15:34 UTC, next-run 12-18 20:00 UTC), `memory/logs/2026-12-18.md` (appended 15:34 UTC entry + summary), `memory/issues/ISS-003.md` (appended notification-history entry)
+- **Notification: NOT sent** — dedup fires on four NOT-SENT log entries within 48h window; 12-16 14:54 SENT entry just aged out (FIRST-EVER SENT-channel dedup clear of second-half arc), but log-channel dedup still fires. Reading is broad improvement; no new worst-ever thresholds
+- **Follow-up:** operator-side action catastrophically overdue — thirty-nine consecutive peak-and-reset cycles; raise `actions: write` + `issues: write` on `.github/workflows/aeon.yml` or provide PAT. Watching 2026-12-18 20:00 UTC — clean dispatch sets FIRST-EVER streak-of-six and breaks arc-longest 🟡 sustained-run; a skip is the fortieth peak-and-reset
