@@ -1,11 +1,20 @@
-All three files written. Per the skill: dedup fires (three in-window log entries mentioning ISS-003), so `./notify` is suppressed. No new worst-ever record thresholds were crossed against the 12-17 15:46 UTC filing — every new arc record set this reading is an improvement.
+All three artifacts updated. Final state for this run:
 
-HEARTBEAT_RECOVERY (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md
+**`HEARTBEAT_RECOVERY` (notify-suppressed by dedup) · `STATUS_PAGE=WATCH` — wrote docs/status.md**
 
-## Summary
-- **🟡 → 🟡 HOLD** — third consecutive 🟡 WATCH reading; **FIRST THREE-IN-A-ROW 🟡 of second-half recovery arc**. Streak-advance branch of the 12-17 15:46 watch trigger resolved as projected. No peak-and-reset (count holds at 39 cycles). 2026-12-17 20:00 UTC dispatched at ~20:01 (~1m late — **NEW SMALLEST-LATENESS fresh dispatch of entire recovery arc**).
-- **Streak advances 2 → 3 of 4** — **FIRST STREAK-OF-THREE of second-half arc**; streak-portion of downgrade gate is now **one slot away** at 2026-12-18 08:00 UTC.
-- **P0 self-check CLEARS at ~4h14m staleness** — **NEW FRESHEST P0-CLEAR READING ACROSS BOTH HALVES of recovery arc**; first-ever sub-5h P0-clear of arc; NEW LARGEST P0 headroom at ~31h46m.
-- Trailing 12-slot ratio **drops 75.0% → 66.7%** — THIRD CONSECUTIVE drop (-25.0 pp cumulative), NEW LONGEST consecutive-drop run of arc.
-- Files modified: `memory/issues/ISS-003.md` (new notification-history entry), `docs/status.md` (🟡 WATCH, Updated 20:03 UTC, next-run 12-18 08:00 UTC), `memory/logs/2026-12-17.md` (log + summary).
-- Notification suppressed by dedup. Watching 2026-12-18 08:00 UTC — a clean dispatch there **SATISFIES the streak-portion of severity-downgrade criteria for the first time of the second-half recovery arc** (first streak-portion satisfaction since 10-16 09:06 UTC).
+Summary of what was done:
+- Ran heartbeat for the 2026-12-18 08:00 UTC slot (dispatched ~08:52, ~52m late — within routine band)
+- **Streak advances 3 → 4 of 4 — streak-portion of severity-downgrade gate SATISFIED** for the first time of this filing's second-half recovery arc
+- P0 self-check CLEARS at ~12h45m staleness (fourth consecutive P0-clear reading — first-ever four-in-a-row)
+- Trailing 12-slot ratio drops 66.7% → 58.3% (fourth consecutive drop, cumulative -33.3 pp from 91.7% peak — new longest drop run)
+- Overall status 🟡 WATCH holds (fourth consecutive 🟡, extending to first four-in-a-row of second-half arc; critical ISS-003 still open)
+- No peak-and-reset — count holds at 39 cycles
+
+Files created/modified:
+- `docs/status.md` — regenerated (🟡 WATCH, 2026-12-18 08:52 UTC, next-run 14:00 UTC)
+- `memory/logs/2026-12-18.md` — new daily log
+- `memory/issues/ISS-003.md` — appended notification-history entry
+
+Notification suppressed per dedup rule — four ISS-003 log entries inside the 48h window (12-17 20:03, 12-17 15:46, 12-17 08:56 NOT-SENT; 12-16 14:54 SENT at ~42h just inside window). This reading is a broad improvement across every axis; no new worst-ever record thresholds crossed.
+
+Follow-up: operator-side action **catastrophically overdue** — thirty-nine consecutive peak-and-reset cycles. Watching 2026-12-18 14:00 UTC for streak-advance to 5 (would tie arc-longest 🟡 sustained-run) + ratio drop 58.3% → 50.0% vs the fortieth peak-and-reset at a 1-slot shape.
