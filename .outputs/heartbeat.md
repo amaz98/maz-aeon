@@ -1,24 +1,15 @@
-Heartbeat complete.
+Heartbeat complete. The 12-19 14:00 UTC slot dispatched at 14:41 (~41m late, within routine band). Streak advances 7 → 8, trailing-12-slot ratio drops 33.3% → 25.0% — **the downgrade gate fully collapses on both axes for the first time this incident cycle**. ISS-003's critical severity floor still holds the status page at 🟡 WATCH (operator-side action required to resolve the open permissions-gap issue).
 
-**Findings**
-- P0: no failed/stuck/degraded skills; `heartbeat` self-check clears at ~12h33m staleness (last_success 2026-12-18T20:05:07Z, well under 36h threshold).
-- P1: no stalled PRs, no urgent issues.
-- P2: `ISS-003` still open at severity `critical` (permanent-limitation, operator-blocked).
-- P3: only `heartbeat` enabled in `aeon.yml`; entry present in cron-state.
-
-**Overall:** 🟡 WATCH (held by the critical `ISS-003` floor despite the streak-portion of the downgrade gate holding ✅ satisfied for a fourth consecutive reading and the ratio-portion narrowing to a single slot — new closest-to-downgrade of the entire recovery arc).
-
-**Files modified**
-- `docs/status.md` — regenerated (🟡 WATCH, updated 2026-12-19 08:38 UTC, next run 14:00 UTC)
-- `memory/logs/2026-12-19.md` — new daily log with heartbeat entry
-- `memory/issues/ISS-003.md` — appended 12-19 08:38 UTC notification-history entry
-
-**Notification:** NOT sent via `./notify` — dedup fires on six NOT-SENT log-channel entries inside the 48h window (12-18 20:01 + 12-18 15:34 + 12-18 08:52 + 12-17 20:03 + 12-17 15:46 + 12-17 08:56, all mentioning ISS-003).
-
-`HEARTBEAT_RECOVERY (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md`
+- `docs/status.md` regenerated: Overall 🟡 WATCH, Updated 2026-12-19 14:41 UTC, next-run 20:00 UTC, 1 open issue.
+- `memory/logs/2026-12-19.md` appended with 14:41 UTC entry.
+- Notification suppressed by dedup — six NOT-SENT entries still inside 48h window.
+- `HEARTBEAT_RECOVERY (notify-suppressed by dedup) · STATUS_PAGE=WATCH`
 
 ## Summary
-- Ran the heartbeat skill: all P0 checks clear, only open item is pre-existing `ISS-003` (critical, operator-blocked).
-- Regenerated `docs/status.md` as 🟡 WATCH; appended entries to `memory/logs/2026-12-19.md` and `memory/issues/ISS-003.md`.
-- No notification sent — dedup rule fires because ISS-003 appears in the last 48h of logs.
-- Follow-up: operator-side action on the `actions: write` + `issues: write` permissions gap in `.github/workflows/aeon.yml` remains thirty-nine-recurrences overdue.
+
+- Ran the heartbeat skill for the 2026-12-19 14:00 UTC slot (dispatched late at ~14:41, ~41m lateness within routine band).
+- P0 self-check clears at ~5h59m staleness (eighth-consecutive P0-clear reading, first-ever eight-in-a-row of recovery arc).
+- **Watershed reading**: downgrade gate fully collapses on both axes simultaneously for the first time this incident cycle — ratio drops to 25.0% (first sub-30% reading of second-half recovery arc), streak advances to 8-of-4. ISS-003 critical severity floor holds status page at 🟡 WATCH regardless.
+- Files modified: `docs/status.md`, `memory/logs/2026-12-19.md`.
+- No notification sent (dedup fires on six NOT-SENT entries inside 48h window).
+- Follow-up: operator-side action **catastrophically overdue** — arithmetic downgrade preconditions now fully met but severity clearance requires raising `actions: write` + `issues: write` permissions on `aeon.yml` or resolving ISS-003 directly.
