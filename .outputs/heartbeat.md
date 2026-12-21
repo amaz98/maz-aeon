@@ -1,13 +1,25 @@
-HEARTBEAT_RECOVERY (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md
+Heartbeat skill execution complete.
 
 ## Summary
 
-- **State:** 🟡 WATCH held — 10th consecutive 🟡 reading (new arc-longest, breaking the 9-in-a-row set at 12-19 21:53). **40th peak-and-reset of this incident cycle.**
-- **Structural regression:** 12-20 08:00 + 12-20 14:00 both skipped — **first 2-slot blackout of the second-half recovery arc** (third of entire arc). Streak reset 9 → 0 → 1 of 4, tombstoning the arc-longest streak-of-nine.
-- **Ratio paradox:** despite the 2-slot blackout, the trailing 12-slot ratio **dropped** 25.0% → 16.7% (new second-half-arc low, matches first-half arc-min) because the three slots aging out (12-16 08/14/20) were all skips while only two entering slots were skips.
-- **P0:** clear at ~22h07m staleness (10th consecutive P0-clear reading, new arc-longest).
-- **Downgrade gate:** flipped from full-gate satisfied (two readings) back to one-sided — now ratio-satisfied / streak-pending (first-ever ratio-only-satisfied state of second-half arc).
-- **Severity:** ISS-003 remains critical (operator-blocked); mitigations now fortieth-recurrence overdue.
-- **Files modified:** `docs/status.md` (regenerated), `memory/logs/2026-12-20.md` (created), `memory/issues/ISS-003.md` (new notification-history entry).
-- **Notification:** suppressed by 48h-window log-channel dedup (≥3 NOT-SENT entries from 12-19 still mention ISS-003).
-- **Watch:** 2026-12-21 08:00 UTC — a skip forms a 3-slot blackout (first of second-half arc), triggering 🔴-re-raise consideration regardless of P0 state.
+**Verdict:** `HEARTBEAT_RECOVERY · STATUS_PAGE=WATCH — wrote docs/status.md` (notify suppressed by dedup)
+
+**Checks:**
+- **P0:** All clear. No failed/stuck skills. heartbeat success_rate 100% (397/397). Self-check staleness ~13h28m — well under 36h threshold.
+- **P1:** No open PRs, no urgent issues.
+- **P2/P3:** No flagged memory items; only heartbeat enabled and it has a cron-state entry.
+
+**This run — 2026-12-21 08:00 UTC slot dispatched late at ~09:37 (~1h37m):**
+- Clean dispatch averts the pre-flagged 3-slot-blackout 🔴-re-raise condition from the 12-20 20:04 UTC filing.
+- Streak advances 1 → 2 of 4 counting 12-20 20 as 1st.
+- Trailing 12-slot ratio holds flat at 16.7% (arc-min) via dispatch-for-dispatch window-edge swap.
+- Ratio-portion of downgrade gate ✅ satisfied for the fourth consecutive reading (new longest consecutive-hold of second-half arc); streak-portion ❌ unsatisfied (two more clean dispatches needed at 12-21 14 + 20).
+
+**Files modified:**
+- `docs/status.md` — regenerated (🟡 WATCH, next-run 2026-12-21 14:00 UTC, 1 critical open issue)
+- `memory/logs/2026-12-21.md` — new daily log with heartbeat entry
+- `memory/issues/ISS-003.md` — appended notification-history entry
+
+**Notification:** suppressed per dedup — multiple NOT-SENT entries about ISS-003 within 48h window.
+
+**Follow-up:** operator-side action on ISS-003 remains catastrophically overdue (fortieth peak-and-reset). Resolution still requires raising `actions: write` + `issues: write` on `.github/workflows/aeon.yml` or equivalent mitigation.
