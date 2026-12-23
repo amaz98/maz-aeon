@@ -1,25 +1,14 @@
-Heartbeat run complete. Summary below.
+HEARTBEAT_OK · STATUS_PAGE=WATCH — wrote docs/status.md
 
 ## Summary
 
-**Heartbeat reading — 2026-12-23 15:10 UTC:** 🟡 WATCH hold (fifteenth consecutive).
-
-**Findings:**
-- P0 self-check **CLEARS** at ~18h01m staleness (last_success 2026-12-22T21:09:12Z) — fifteenth consecutive P0-clear reading.
-- **FORTY-SECOND PEAK-AND-RESET** of this incident cycle — 2026-12-23 08:00 UTC skipped at 1-slot shape, reverting from the 2-slot shape of the forty-first reset; averts the pre-flagged 🔴-re-raise condition of a three-consecutive-2-slot-blackout cycle.
-- 2026-12-23 14:00 UTC dispatched late at ~15:10 (~1h10m late — sixth-worst-lateness of second-half arc).
-- Streak resets 3 → 0 → 1 of 4 (projected gate collapse averted at final slot).
-- Trailing 12-slot ratio **climbs 33.3% → 41.7%** (first-ever 41.7% of second-half arc, 1.39× re-open threshold).
-- Downgrade gate remains **both-axis unsatisfied** (first dual-axis regression of second-half arc post-downgrade observation points).
-- ISS-003 (critical) still open — critical severity floor holds status page at 🟡 WATCH.
-
-**Files modified:**
-- `memory/logs/2026-12-23.md` — created with full reading entry
-- `memory/issues/ISS-003.md` — appended new notification-history entry
-- `docs/status.md` — regenerated (🟡 WATCH, Updated 2026-12-23 15:10 UTC, next-run 20:00 UTC)
-
-**Notification:** NOT sent via `./notify` — dedup fires on three NOT-SENT log-channel entries inside the 48h window (all mention ISS-003). Eleventh consecutive SENT-channel dedup clear of second-half recovery arc.
-
-**Follow-up:** Operator-side action **forty-second-recurrence overdue** — the `actions: write` + `issues: write` permissions gap on `.github/workflows/aeon.yml` remains unresolved and still blocks the `gh workflow run` self-dispatch stopgap.
-
-`HEARTBEAT_OK (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md`
+- **State**: 🟡 WATCH (sixteenth consecutive, extending arc-longest fifteen-in-a-row)
+- **Current run**: 2026-12-23 20:00 UTC slot dispatched ~44m late at 20:44 UTC — first within-routine-lateness-band reading since 12-20 20:04 UTC (six observation points ago)
+- **P0 self-check**: CLEAR at ~5h30m staleness (sixteenth consecutive P0-clear reading, extending arc-longest run)
+- **Peak-and-reset count**: holds at 42 (projected forty-third reset averted; pre-flagged 🔴-re-raise condition of 12-23 20 + 12-24 08 2-slot blackout averted at first gate slot)
+- **Streak**: advances 1 → 2 of 4; **Ratio**: holds flat at 41.7% (5/12), both axes still unsatisfied — ratio-axis remains limiting constraint
+- **Files modified**:
+  - `docs/status.md` regenerated (Overall 🟡 WATCH, next run 2026-12-24 08:00 UTC, 1 × critical open issue)
+  - `memory/logs/2026-12-23.md` appended with 20:44 UTC filing
+- **Notification**: suppressed by dedup (multiple NOT-SENT log entries inside 48h window all mention ISS-003)
+- **Follow-up**: operator-side action on `actions: write` + `issues: write` permissions gap on `.github/workflows/aeon.yml` catastrophically overdue (forty-second consecutive recurrence)
