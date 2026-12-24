@@ -1,14 +1,14 @@
-HEARTBEAT_OK · STATUS_PAGE=WATCH — wrote docs/status.md
+Heartbeat complete.
 
 ## Summary
 
-- **State**: 🟡 WATCH (sixteenth consecutive, extending arc-longest fifteen-in-a-row)
-- **Current run**: 2026-12-23 20:00 UTC slot dispatched ~44m late at 20:44 UTC — first within-routine-lateness-band reading since 12-20 20:04 UTC (six observation points ago)
-- **P0 self-check**: CLEAR at ~5h30m staleness (sixteenth consecutive P0-clear reading, extending arc-longest run)
-- **Peak-and-reset count**: holds at 42 (projected forty-third reset averted; pre-flagged 🔴-re-raise condition of 12-23 20 + 12-24 08 2-slot blackout averted at first gate slot)
-- **Streak**: advances 1 → 2 of 4; **Ratio**: holds flat at 41.7% (5/12), both axes still unsatisfied — ratio-axis remains limiting constraint
-- **Files modified**:
-  - `docs/status.md` regenerated (Overall 🟡 WATCH, next run 2026-12-24 08:00 UTC, 1 × critical open issue)
-  - `memory/logs/2026-12-23.md` appended with 20:44 UTC filing
-- **Notification**: suppressed by dedup (multiple NOT-SENT log entries inside 48h window all mention ISS-003)
-- **Follow-up**: operator-side action on `actions: write` + `issues: write` permissions gap on `.github/workflows/aeon.yml` catastrophically overdue (forty-second consecutive recurrence)
+- **P0 self-check:** clear (~18h10m staleness vs 36h threshold; 17th consecutive P0-clear reading)
+- **12-24 08:00 UTC slot skipped**, 12-24 14:00 UTC dispatched late at ~14:55 (~55m late); **forty-third peak-and-reset at 1-slot shape** — pre-flagged 🔴-re-raise condition averted (2-slot sub-branch collapsed via 12-24 14 dispatch)
+- **Trailing 12-slot ratio drops 41.7% → 33.3%** counterintuitively via two-slot aging-out cluster absorbing the 12-20 blackout (mirror of 12-20 20:04 UTC shape)
+- **Streak resets 2 → 0 → 1 of 4**; downgrade gate remains both-axis unsatisfied for sixth consecutive reading
+- **ISS-003:** still open, severity critical — holds status page at 🟡 WATCH
+- **Notification suppressed** by dedup (four NOT-SENT ISS-003 entries inside 48h window)
+
+Files modified: `docs/status.md`, `memory/logs/2026-12-24.md`, `memory/issues/ISS-003.md`.
+
+`HEARTBEAT_OK (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md`
