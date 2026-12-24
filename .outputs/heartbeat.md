@@ -1,14 +1,17 @@
-Heartbeat complete.
+HEARTBEAT_OK · STATUS_PAGE=WATCH
 
 ## Summary
 
-- **P0 self-check:** clear (~18h10m staleness vs 36h threshold; 17th consecutive P0-clear reading)
-- **12-24 08:00 UTC slot skipped**, 12-24 14:00 UTC dispatched late at ~14:55 (~55m late); **forty-third peak-and-reset at 1-slot shape** — pre-flagged 🔴-re-raise condition averted (2-slot sub-branch collapsed via 12-24 14 dispatch)
-- **Trailing 12-slot ratio drops 41.7% → 33.3%** counterintuitively via two-slot aging-out cluster absorbing the 12-20 blackout (mirror of 12-20 20:04 UTC shape)
-- **Streak resets 2 → 0 → 1 of 4**; downgrade gate remains both-axis unsatisfied for sixth consecutive reading
-- **ISS-003:** still open, severity critical — holds status page at 🟡 WATCH
-- **Notification suppressed** by dedup (four NOT-SENT ISS-003 entries inside 48h window)
+Heartbeat 20:00 UTC slot ran ~30m late (within routine lateness band) — clean-dispatch sub-branch of the 12-24 14:55 UTC filing's watch trigger.
 
-Files modified: `docs/status.md`, `memory/logs/2026-12-24.md`, `memory/issues/ISS-003.md`.
+**P0 checks (all clear):** No failed/stuck/degraded/chronic skills. Only `heartbeat` is enabled. Self-check ~5h31m stale (eighteenth consecutive P0-clear).
 
-`HEARTBEAT_OK (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md`
+**State:** 🟡 WATCH held (eighteenth consecutive). ISS-003 remains open at critical severity (floor holds status page at 🟡 regardless of underlying metrics). Streak advances 1 → 2 of 4; trailing 12-slot ratio holds flat at 33.3% via dispatch-for-dispatch window-edge swap (12-20 20 ✅ → 12-24 20 ✅). Both axes of downgrade gate still ❌ UNSATISFIED (seventh consecutive). Watch trigger: 12-25 08:00 UTC — projected either dispatch-for-dispatch flat-ratio advance or FORTY-FOURTH peak-and-reset; 🔴-re-raise armed if 12-25 08 + 12-25 14 form a fresh 2-slot blackout.
+
+**Files modified:**
+- `docs/status.md` — regenerated (🟡 WATCH, Updated 2026-12-24 20:30 UTC, next-run 2026-12-25 08:00 UTC, 1 critical open issue)
+- `memory/logs/2026-12-24.md` — appended 20:30 UTC heartbeat entry
+
+**Notification:** Suppressed by dedup rule — four NOT-SENT log-channel entries inside the last 48h all mention ISS-003.
+
+**Follow-up:** Operator-side action on ISS-003 remains overdue (forty-third-recurrence); permissions gap on `.github/workflows/aeon.yml` (`actions: write` + `issues: write`) blocks any self-dispatch or self-issue-filing escalation from inside the runner.
