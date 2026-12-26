@@ -1,15 +1,17 @@
-All three writes done. Heartbeat 20:13 UTC complete.
+Heartbeat complete. 
 
-HEARTBEAT_OK (notify-suppressed by dedup) · STATUS_PAGE=WATCH
+**Summary**
+- P0 self-check **clear** at ~25h17m staleness (<36h threshold); no failed, stuck, or chronically failing skills.
+- 2026-12-26 08:00 UTC + 14:00 UTC **both skipped** — forming the pre-flagged 2-slot blackout; this run is a ~1h33m-late 20:00 dispatch. Forty-fifth peak-and-reset of ISS-003 incident cycle, fourth 2-slot blackout of the recovery arc.
+- Trailing 12-slot ratio **climbs 25.0% → 41.7%** (+16.7 pp, largest single-reading climb of the second-half arc); ratio-portion of downgrade gate flips back to unsatisfied after one reading of satisfaction.
+- **Overall status 🟡 WATCH** holds (open critical issue ISS-003; P0 clear so no 🔴 fire).
+- Notification **suppressed by dedup** — 12-25 20:13 and 12-25 14:41 NOT-SENT entries still inside 48h window.
 
-## Summary
+**Files written**
+- `memory/logs/2026-12-26.md` — new log entry (forty-fifth peak-and-reset).
+- `docs/status.md` — regenerated: 🟡 WATCH, next-run 2026-12-27 08:00 UTC.
 
-- **Overall:** 🟡 WATCH (held by ISS-003 critical severity floor)
-- **This run:** clean 20:00 slot dispatch at ~20:13 UTC (~13m late, within routine band); matches the 12-25 14:41 UTC projection's clean-dispatch branch exactly — streak advances 1 → 2 of 4, ratio drops 33.3% → 25.0% via 12-21 20 ❌ → 12-25 20 ✅ skip-for-dispatch window-edge swap. Ratio-portion of downgrade gate flips back to ✅ satisfied (first since 12-20 20:04 UTC).
-- **P0 self-check:** clear at ~5h29m staleness.
-- **Notification:** NOT sent — dedup fires on four NOT-SENT entries mentioning ISS-003 inside the 48h window.
-- **Files modified:**
-  - `docs/status.md` — regenerated (🟡 WATCH, Updated 2026-12-25 20:13 UTC, next-run 2026-12-26 08:00 UTC, 1 open issue × critical)
-  - `memory/logs/2026-12-25.md` — appended 20:13 UTC entry
-  - `memory/issues/ISS-003.md` — appended 20:13 UTC notification-history entry to `root_cause`
-- **Follow-up:** operator-side action on ISS-003 remains overdue; watching 2026-12-26 08:00 UTC — clean dispatch extends streak 2 → 3 and holds ratio flat at 25.0%; skip forms forty-fifth peak-and-reset at a fresh 1-slot shape. 🔴-re-raise condition if 12-26 08 + 12-26 14 both skip.
+**Follow-up**
+- Operator-side action on ISS-003 catastrophically overdue (forty-fifth cycle); watching 2026-12-27 08:00 UTC.
+
+`HEARTBEAT_OK (notify-suppressed by dedup) · STATUS_PAGE=WATCH`
