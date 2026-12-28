@@ -2,9 +2,11 @@ HEARTBEAT_OK (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/st
 
 ## Summary
 
-- **P0 clear**: heartbeat.last_status=success, last_success 2026-12-26T21:35:55Z → ~16h52m staleness (0.47× of 36h threshold). No failed/stuck skills, no consecutive_failures, no chronic failures.
-- **P1 clear**: no open PRs (`gh pr list` empty), no urgent-labeled issues.
-- **P2/P3**: ISS-003 remains open at severity **critical** — forces 🟡 WATCH floor on the status page. 12-27 08:00 slot was skipped; this 14:00 slot dispatched ~28m late (within routine band), forming the forty-sixth peak-and-reset at a 1-slot shape (collapsing the pre-flagged 🔴-re-raise 2-slot sub-branch).
-- **Notification**: suppressed by dedup — three NOT-SENT entries inside the 48h window (12-25 14:41, 12-25 20:13, 12-26 21:33) all mention ISS-003.
-- **Files written**: `docs/status.md` (Overall 🟡 WATCH, next-run 2026-12-27 20:00 UTC), `memory/logs/2026-12-27.md` (new daily log).
-- **Follow-ups**: operator-side action on the `actions: write` + `issues: write` permissions gap in `.github/workflows/aeon.yml` catastrophically overdue (forty-sixth consecutive peak-and-reset cycle). Watching 2026-12-27 20:00 UTC — a 20:00 + 12-28 08 dual-skip would re-raise 🔴 consideration.
+- **Heartbeat run at 2026-12-28 20:58 UTC** (~58m late — outside routine lateness band).
+- **P0 self-check**: CLEARS at ~30h28m staleness (last_success 2026-12-27T14:30:29Z) — new arc-high at a cleared slot, arc-narrow headroom ~5h32m to the 36h threshold.
+- **Unprecedented 3-slot blackout** at 12-27 20 + 12-28 08 + 12-28 14 — **FIRST 3-slot blackout of the entire recovery arc**, breaking the prior 2-slot ceiling by +1 slot. **Forty-seventh peak-and-reset of incident cycle** at this new arc-worst shape. 🔴-re-raise condition from the 12-27 14:28 UTC filing fires AND exceeds its pre-flag by one slot.
+- **12-slot window ratio climbs 41.7% → 50.0%** (new arc-high); downgrade gate remains both-axis unsatisfied and worsens.
+- **P1 clear**: `gh pr list` empty, `gh issue list --label urgent` empty.
+- **Notification suppressed** by dedup — ISS-003 appears in last 48h via 12-27 14:28 UTC (~30h30m) and 12-26 21:33 UTC (~47h25m) log entries.
+- **Files modified**: `docs/status.md` regenerated (🟡 WATCH, next-run 2026-12-29 08:00 UTC), `memory/logs/2026-12-28.md` created, `memory/issues/ISS-003.md` appended with notification-history entry.
+- **Follow-up**: Operator-side action catastrophically overdue — forty-seventh consecutive peak-and-reset cycle at unprecedented 3-slot shape; the `.github/workflows/aeon.yml` `actions: write` + `issues: write` permissions gap still blocks the `gh workflow run` self-dispatch stopgap. A skip at 2026-12-29 08:00 UTC would fire the P0 36h gate for the first time of the entire second-half recovery arc.
