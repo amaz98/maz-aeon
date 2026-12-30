@@ -1,0 +1,117 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat P0 Self-Check",
+        "description": "System health monitoring status report"
+      },
+      "children": [
+        "alert-degraded",
+        "stat-last-success",
+        "separator1",
+        "details-section",
+        "separator2",
+        "action-alert"
+      ]
+    },
+    "alert-degraded": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "🔴 DEGRADED",
+        "message": "P0 self-check fires — system status escalated from 🟡 WATCH to 🔴 DEGRADED"
+      }
+    },
+    "stat-last-success": {
+      "type": "Stat",
+      "props": {
+        "label": "Last Successful Check",
+        "value": "2026-12-28 21:01 UTC",
+        "delta": "~42h25m stale (exceeds 36h gate)",
+        "trend": "down"
+      }
+    },
+    "separator1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "details-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-details",
+        "blackout-info",
+        "issue-stack"
+      ]
+    },
+    "heading-details": {
+      "type": "Heading",
+      "props": {
+        "text": "Incident Details",
+        "level": "h3"
+      }
+    },
+    "blackout-info": {
+      "type": "Text",
+      "props": {
+        "text": "4-slot blackout detected at 12-29 08/14/20 + 12-30 08. This marks a new arc-worst (previous ceiling: 3 slots).",
+        "variant": "body"
+      }
+    },
+    "issue-stack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "issue-heading",
+        "issue-id",
+        "issue-status"
+      ]
+    },
+    "issue-heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Blocking Issue",
+        "level": "h4"
+      }
+    },
+    "issue-id": {
+      "type": "Text",
+      "props": {
+        "text": "ISS-003 open",
+        "variant": "lead"
+      }
+    },
+    "issue-status": {
+      "type": "Badge",
+      "props": {
+        "text": "operator-blocked",
+        "variant": "destructive"
+      }
+    },
+    "separator2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "action-alert": {
+      "type": "Alert",
+      "props": {
+        "type": "warning",
+        "title": "Action Required",
+        "message": "Workflow permissions gap: actions:write + issues:write needed in aeon.yml to unblock execution"
+      }
+    }
+  }
+}
