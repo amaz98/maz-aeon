@@ -1,18 +1,19 @@
-Heartbeat run complete.
+Heartbeat run complete. Current state:
 
 ## Summary
 
-**Overall: 🔴 → 🟡 DOWNGRADE** — 20:00 UTC slot dispatched late at ~21:36 UTC (~1h36m late, outside routine band). P0 36h self-check gate clears at ~6h05m staleness, ending the single-reading 🔴 DEGRADED run from 12-30 15:27 UTC. ISS-003 (critical, open) holds the status page floor at 🟡 WATCH.
+**Status:** 🟡 WATCH · P0 clear · notify suppressed by dedup.
 
-**Transitions this reading:**
-- Streak: 1 → 2 of 4 (first advancing reading in six)
-- Ratio: holds 66.7% (dispatch-for-dispatch window-edge swap: 12-26 20 ✅ out, 12-30 20 ✅ in)
-- P0: fires → clears (shortest P0-fire run of the entire incident cycle at 1 reading)
+- **P0:** No failed/stuck skills. heartbeat last_success 2026-12-30 21:38 UTC (~11h35m fresh, 0.32× the 36h gate). Second consecutive P0-clear reading after the single-reading 🔴 at 12-30 15:27.
+- **P1:** No open PRs, no urgent-labeled issues.
+- **P2/P3:** ISS-003 still open at critical (at ceiling); no flagged memory items; heartbeat is the only enabled skill and it ran within 2× its schedule.
+- **This run:** 12-31 08:00 UTC slot dispatched late at 09:13 (~1h13m — outside routine lateness band). Streak advances 2 → 3 of 4 (one slot from streak-portion satisfaction). Trailing 12-slot ratio drops 66.7% → 58.3% via skip-for-dispatch window-edge swap. Downgrade gate narrows on both axes but still both-axis unsatisfied.
+- **Notification:** suppressed — 12-30 15:27 UTC SENT 🔴 escalation (~17h46m ago) and 12-30 21:36 UTC NOT-SENT 🟡 downgrade (~11h37m ago) both inside the 48h dedup window and both name ISS-003.
 
-**Files touched:**
-- `docs/status.md` — regenerated, Overall 🟡 WATCH, next run 2026-12-31 08:00 UTC
-- `memory/logs/2026-12-30.md` — appended 21:36 UTC reading
+**Files written:**
+- `docs/status.md` — Overall 🟡 WATCH, Updated 2026-12-31 09:13 UTC, next-run 2026-12-31 14:00 UTC, 1 open critical issue.
+- `memory/logs/2026-12-31.md` — created with the full heartbeat finding.
 
-**Notification:** Not sent — dedup fires on the 12-30 15:27 UTC SENT 🔴 escalation entry inside the 48h window naming ISS-003.
+**Follow-up:** 2026-12-31 14:00 UTC — a clean dispatch would satisfy the streak-portion of the downgrade gate for the first time since 12-18 08:52 UTC; a skip would form the 49th peak-and-reset at a fresh 1-slot shape.
 
-`HEARTBEAT_ATTENTION (notify-suppressed by dedup) · STATUS_PAGE=WATCH`
+**HEARTBEAT_ATTENTION (notify-suppressed by dedup) · STATUS_PAGE=WATCH — wrote docs/status.md**
