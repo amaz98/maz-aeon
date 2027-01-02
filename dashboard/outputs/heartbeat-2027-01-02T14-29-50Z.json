@@ -1,0 +1,162 @@
+{
+  "root": "card-heartbeat",
+  "state": {},
+  "elements": {
+    "card-heartbeat": {
+      "type": "Card",
+      "props": {
+        "title": "heartbeat"
+      },
+      "children": [
+        "alert-degraded",
+        "stack-main"
+      ]
+    },
+    "alert-degraded": {
+      "type": "Alert",
+      "props": {
+        "title": "🔴 DEGRADED — P0 self-check",
+        "message": "Last success 2026-12-31 09:16 UTC → ~53h stale (1.48× 36h threshold). New arc-worst.",
+        "type": "error"
+      }
+    },
+    "stack-main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "metrics-section",
+        "slots-section",
+        "issue-section"
+      ]
+    },
+    "metrics-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "heading-metrics",
+        "grid-metrics"
+      ]
+    },
+    "heading-metrics": {
+      "type": "Heading",
+      "props": {
+        "text": "Metrics",
+        "level": "h4"
+      }
+    },
+    "grid-metrics": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat-last-success",
+        "stat-staleness",
+        "stat-threshold",
+        "stat-ratio"
+      ]
+    },
+    "stat-last-success": {
+      "type": "Stat",
+      "props": {
+        "label": "Last success",
+        "value": "2026-12-31 09:16 UTC"
+      }
+    },
+    "stat-staleness": {
+      "type": "Stat",
+      "props": {
+        "label": "Staleness",
+        "value": "~53h",
+        "trend": "down"
+      }
+    },
+    "stat-threshold": {
+      "type": "Stat",
+      "props": {
+        "label": "Threshold",
+        "value": "36h"
+      }
+    },
+    "stat-ratio": {
+      "type": "Stat",
+      "props": {
+        "label": "Ratio (arc-high)",
+        "value": "66.7%"
+      }
+    },
+    "slots-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "heading-slots",
+        "text-slots-intro",
+        "text-slots-detail",
+        "text-peak-reset"
+      ]
+    },
+    "heading-slots": {
+      "type": "Heading",
+      "props": {
+        "text": "Slot Status",
+        "level": "h4"
+      }
+    },
+    "text-slots-intro": {
+      "type": "Text",
+      "props": {
+        "text": "First 6-slot blackout of recovery arc",
+        "variant": "lead"
+      }
+    },
+    "text-slots-detail": {
+      "type": "Text",
+      "props": {
+        "text": "Six slots skipped (12-31 14/20, 01-01 08/14/20, 01-02 08) before 01-02 14:27 UTC late dispatch"
+      }
+    },
+    "text-peak-reset": {
+      "type": "Badge",
+      "props": {
+        "text": "49th peak-and-reset of ISS-003",
+        "variant": "secondary"
+      }
+    },
+    "issue-section": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "heading-issue",
+        "alert-issue"
+      ]
+    },
+    "heading-issue": {
+      "type": "Heading",
+      "props": {
+        "text": "Blocking Issue",
+        "level": "h4"
+      }
+    },
+    "alert-issue": {
+      "type": "Alert",
+      "props": {
+        "title": "ISS-003 (critical) — operator-blocked",
+        "message": "Structural permissions gap on .github/workflows/aeon.yml remains unresolved",
+        "type": "error"
+      }
+    }
+  }
+}
